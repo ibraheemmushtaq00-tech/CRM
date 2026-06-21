@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+@import "tailwindcss";
+
+:root {
+  --bg-app: #f4f2ff;
+  --bg-surface: #ffffff;
+  --primary: #7c3aed;
+  --primary-dark: #6d28d9;
+  --primary-light: #ede9fe;
+  --accent: #f43f5e;
+  --accent-light: #fff1f2;
+  --cyan: #06b6d4;
+  --cyan-light: #ecfeff;
+  --emerald: #10b981;
+  --border: #e9e5f5;
+  --text-primary: #1e1b4b;
+  --text-secondary: #6b7280;
+  --text-muted: #9ca3af;
+  --shadow-card: 0 1px 3px rgba(124, 58, 237, 0.06), 0 8px 24px rgba(124, 58, 237, 0.06);
+  --shadow-hover: 0 4px 20px rgba(124, 58, 237, 0.14);
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--bg-app);
+  background-image:
+    radial-gradient(ellipse 80% 60% at 10% 0%, rgba(124, 58, 237, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 90% 10%, rgba(244, 63, 94, 0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 40% at 50% 100%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  font-family: "Tajawal", "Segoe UI", sans-serif;
+}
+
+input, select, textarea, button { font-family: inherit; }
+
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-thumb { background: #d4c4f0; border-radius: 4px; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.animate-fade-in { animation: fadeIn 0.3s ease-out; }
+
+.glass {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #7c3aed, #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 50%, #f43f5e 100%);
+  background-size: 200% auto;
+  transition: background-position 0.3s, box-shadow 0.3s, transform 0.15s;
+}
+.btn-gradient:hover {
+  background-position: right center;
+  box-shadow: 0 6px 20px rgba(124, 58, 237, 0.35);
+  transform: translateY(-1px);
+}
+
+.crm-table { width: 100%; border-collapse: separate; border-spacing: 0; }
+
+.crm-table thead th {
+  background: #faf8ff;
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  padding: 13px 18px;
+  text-align: right;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.crm-table tbody td {
+  padding: 14px 18px;
+  border-bottom: 1px solid #f3f0ff;
+  font-size: 0.875rem;
+}
+
+.crm-table tbody tr { transition: background 0.15s; }
+.crm-table tbody tr:hover { background: #faf8ff; }
+.crm-table tbody tr:last-child td { border-bottom: none; }
+
+.pipeline-col { min-height: calc(100vh - 240px); }
